@@ -1,2 +1,56 @@
+import random as r
+
 #1 DONNEES : CANDIDATS et ELECTEURS
-NBC={}
+def lireUnCandidat(cands):
+    '''Demande un candidat à l'utilisateur qui n'est pas dans la liste donnée '''
+    candidat=input("Nom d'un candidat ?: ")
+    while candidat=="" or candidat in cands:
+        candidat=input("Veuillez saisir un nom valide : ")
+    return candidat
+
+def lireListeCandidats(n):
+    '''Creer une liste de n candidats tous différent '''
+    cands=[]
+    for i in range (n):
+        cands.append(lireUnCandidat(cands))
+    return cands
+
+#Question Bonus si on veut :  créer une liste aléatoire de n noms à partir d’un fichier comportant une liste de prénoms
+
+#1.2 Les votants:
+
+def genererUnVotant(n):
+    '''Génere un votant de manière aléatoire à partir d'un nombre de candidat n'''
+    listecand=[]
+    for i in range (n):
+        listecand.append(i)
+    r.shuffle(listecand)
+    return listecand
+
+def genererListeVotants(nc,nv):
+    '''Génere les préférence d'un candidat'''
+    nvliste=[]
+    for i in range (nv) :
+        nvliste.append(genererUnVotant(nc))
+    return nvliste
+
+def affichePrefs(prefs,cands,v):
+    '''Renvoie les candidats dans l'ordre de préférence de l'utilisateur'''
+    print("Prefs du votant",v,":",end="")
+    for i in prefs: 
+        print(cands[i],";",end="")
+
+#PROGRAMME PRINCIPAL
+
+
+nv=int(input("Nombre de votants ?: "))
+nc=int(input("Nombre de candidats ?: "))
+listecand=lireListeCandidats(nc)
+print(listecand)
+listepref=genererListeVotants(nc,nv)
+print(listepref)
+n=int(input("Numéro de votants ?:"))
+while 0<=n<nv :                                 #Comme nv=len(listepref) donc n doit etre compris entre 0 et nv-1
+    affichePrefs(listepref[n],listecand,n)
+    n=int(input("\nNuméro de votants ?:"))
+print("Fin du prog") 
