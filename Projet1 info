@@ -42,7 +42,6 @@ def affichePrefs(prefs,cands,v):
 
 #PROGRAMME PRINCIPAL
 
-
 nv=int(input("Nombre de votants ?: "))
 nc=int(input("Nombre de candidats ?: "))
 listecand=lireListeCandidats(nc)
@@ -54,3 +53,63 @@ while 0<=n<nv :                                 #Comme nv=len(listepref) donc n 
     affichePrefs(listepref[n],listecand,n)
     n=int(input("\nNuméro de votants ?:"))
 print("Fin du prog") 
+
+
+
+
+#["Arianne","Clément","Jean","Marie","Pierre"]
+#["","",Arriane,"Pierre","Clément","Pierre"]
+
+
+#4 ANALYSE DES RESULTATS
+
+def compterBulletins(cands,bulls):
+    '''Compte les bulletins par candidat, puis les votes blancs et nuls.'''
+    dico={}
+    for i in cands :
+        dico[i] = 0
+    dico["nul"]=0
+    dico["blanc"]=0
+    for i in bulls :
+        if i in cands:
+            dico[i]+=1
+        elif i=="":
+            dico["blanc"]+=1
+        else:
+            dico["nul"]+=1
+    return dico
+
+
+def afficheClassement(dico,pourcentage=False):                   #Pourcentage n'est pas mis de base mais peut activé
+    copie = {}
+    voix_tot=0
+    for nom in dico:
+        if nom != "blanc" and nom != "nul":
+            copie[nom] = dico[nom]                               #Copie du dico sans blanc et nul
+            voix_tot+=dico[nom]
+    if pourcentage==True:
+        print("Total des voix exprimées :", voix_tot)   
+    i=1
+    voix_precedante=-1
+    while len(copie)>0:
+        meilleur_nom=""
+        max_voix=-1
+        for nom in copie:
+            if copie[nom]>max_voix:
+                meilleur_nom=nom
+                max_voix=copie[nom]                       #trouve le meilleur candidat
+            elif copie[nom]==max_voix and nom<meilleur_nom:
+                meilleur_nom=nom                          #Trie par ordre alphabétique si les candidats ont le meme nombre de voix
+        if pourcentage==True:
+            if max_voix==voix_precedante:
+                print("-",meilleur_nom,round((max_voix/voix_tot)*100, 2))            #Mais un - si 2 candidats ou plus on le meme nombre de voix et arrondi au centième
+            else:
+                print(i,meilleur_nom,round((max_voix/voix_tot)*100, 2))
+        else:
+            if max_voix==voix_precedante:
+                print("-",meilleur_nom,max_voix)           
+            else:
+                print(i,meilleur_nom,max_voix)
+        i+=1
+        voix_precedante=max_voix
+        del copie[meilleur_nom]
